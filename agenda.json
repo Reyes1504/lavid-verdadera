@@ -3,40 +3,40 @@
   "roles": {
     "0": {
       "time": "19:30",
-      "coordinator": "Por confirmar",
-      "bible": "Por confirmar",
-      "prayerOffering": "Por confirmar",
+      "coordinator": "Hna. Sandra Echeverria",
+      "bible": "Hno. Luis Alberto Lavadenz",
+      "prayerOffering": "Hna. Ximena Pedraza",
       "message": "Por confirmar",
-      "usher": "Por confirmar",
-      "cleaning": "Por confirmar",
-      "children": "Por confirmar"
+      "usher": "Hno. Daniel y Hna. Veronica",
+      "cleaning": "Flia. Abanillo Rojas",
+      "children": "Hno. Abel Peña"
     },
     "3": {
       "time": "19:30",
-      "coordinator": "Por confirmar",
-      "bible": "Por confirmar",
-      "prayerOffering": "Por confirmar",
+      "coordinator": "Hna Elva Ortiz",
+      "bible": "Hna Marisol Pedraza",
+      "prayerOffering": "Hna. Rosario Rojas",
       "message": "Por confirmar",
       "usher": "Por confirmar",
-      "cleaning": "Por confirmar"
+      "cleaning": "Hna Gabriela Cesari"
     },
     "5": {
       "time": "19:30",
-      "coordinator": "Por confirmar",
-      "bible": "Por confirmar",
-      "prayerOffering": "Por confirmar",
-      "message": "Por confirmar",
+      "coordinator": "Hno. Shamir Dominguez",
+      "bible": "Hna. Gabriela Cesari",
+      "prayerOffering": "Hno. Daniel Charupa",
+      "message": "Hno Abel Peña",
       "usher": "Por confirmar",
-      "cleaning": "Por confirmar"
+      "cleaning": "Flia. Charupa Urapoiva"
     },
     "6": {
       "time": "19:30",
-      "coordinator": "Por confirmar",
-      "bible": "Por confirmar",
-      "prayerOffering": "Por confirmar",
-      "message": "Por confirmar",
-      "usher": "Por confirmar",
-      "cleaning": "Por confirmar"
+      "coordinator": "Hna. Mary Luz Taborga",
+      "bible": "Hna. Jael Pedraza",
+      "prayerOffering": "Hno Roberto Torrico",
+      "message": "Pr. Jorge nishihara",
+      "usher": "Hno. Matias G. y Hno. Nicolas F.",
+      "cleaning": "Hna. Jael Masabi y Hno. Richard Masabi"
     }
   }
 }
