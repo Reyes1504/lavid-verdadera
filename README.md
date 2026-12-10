@@ -1,5 +1,6 @@
+# Iglesia La Vid Verdadera
 
-[lavid-web.zip](https://github.com/user-attachments/files/36131421/lavid-web.zip)
-[index.html](https://github.com/user-attachments/files/36131420/index.html)
-[files.zip](https://github.com/user-attachments/files/36131418/files.zip)
-[agenda.json](https://github.com/user-attachments/files/36131417/agenda.json)
+Web de la iglesia.
+
+## Cambiar coordinadores y responsables
+Edita `agenda.json` en GitHub (lápiz > Commit). Los visitantes verán los cambios y un aviso al entrar.
