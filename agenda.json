@@ -1,8 +1,50 @@
 {
-  "_ayuda": "1) En 'semana' pon la fecha de CUALQUIER día de la semana (lunes a domingo) a la que corresponden estos datos, formato AAAA-MM-DD. 2) Escribe los nombres. Mientras un campo diga 'Por confirmar' o la semana no coincida con la actual, la página solo muestra el día y la hora. Cada semana nueva actualiza 'semana' y los nombres. Claves: 3=miércoles, 5=viernes, 6=sábado, 0=domingo 19:30, 7=EBD domingo 9:00.",
+  "_ayuda": "1) En 'semana' pon la fecha de CUALQUIER día de la semana (lunes a domingo), formato AAAA-MM-DD. 2) Escribe los nombres. Mientras un campo diga 'Por confirmar' o la semana no coincida con la actual, la página solo muestra el día y la hora. Cada semana nueva actualiza 'semana' y los nombres. Claves: Ma=martes (oración 15:00), Mi=miércoles, Vi=viernes, Sa=sábado, EBD=domingo 9:00, Do=domingo 19:30.",
   "semana": "2026-12-07",
   "roles": {
-    "0": {
+    "Ma": {
+      "time": "15:00",
+      "coordinator": "Por confirmar",
+      "bible": "Por confirmar",
+      "prayerOffering": "Por confirmar",
+      "message": "Por confirmar",
+      "usher": "Por confirmar",
+      "cleaning": "Por confirmar"
+    },
+    "Mi": {
+      "time": "19:30",
+      "coordinator": "Por confirmar",
+      "bible": "Por confirmar",
+      "prayerOffering": "Por confirmar",
+      "message": "Por confirmar",
+      "usher": "Por confirmar",
+      "cleaning": "Por confirmar"
+    },
+    "Vi": {
+      "time": "19:30",
+      "coordinator": "Por confirmar",
+      "bible": "Por confirmar",
+      "prayerOffering": "Por confirmar",
+      "message": "Por confirmar",
+      "usher": "Por confirmar",
+      "cleaning": "Por confirmar"
+    },
+    "Sa": {
+      "time": "19:30",
+      "coordinator": "Por confirmar",
+      "bible": "Por confirmar",
+      "prayerOffering": "Por confirmar",
+      "message": "Por confirmar",
+      "usher": "Por confirmar",
+      "cleaning": "Por confirmar"
+    },
+    "EBD": {
+      "time": "09:00",
+      "coordinator": "Por confirmar",
+      "children": "Por confirmar",
+      "message": "Por confirmar"
+    },
+    "Do": {
       "time": "19:30",
       "coordinator": "Por confirmar",
       "bible": "Por confirmar",
@@ -11,39 +53,6 @@
       "usher": "Por confirmar",
       "cleaning": "Por confirmar",
       "children": "Por confirmar"
-    },
-    "3": {
-      "time": "19:30",
-      "coordinator": "Por confirmar",
-      "bible": "Por confirmar",
-      "prayerOffering": "Por confirmar",
-      "message": "Por confirmar",
-      "usher": "Por confirmar",
-      "cleaning": "Por confirmar"
-    },
-    "5": {
-      "time": "19:30",
-      "coordinator": "Por confirmar",
-      "bible": "Por confirmar",
-      "prayerOffering": "Por confirmar",
-      "message": "Por confirmar",
-      "usher": "Por confirmar",
-      "cleaning": "Por confirmar"
-    },
-    "6": {
-      "time": "19:30",
-      "coordinator": "Por confirmar",
-      "bible": "Por confirmar",
-      "prayerOffering": "Por confirmar",
-      "message": "Por confirmar",
-      "usher": "Por confirmar",
-      "cleaning": "Por confirmar"
-    },
-    "7": {
-      "time": "09:00",
-      "coordinator": "Por confirmar",
-      "children": "Por confirmar",
-      "message": "Por confirmar"
     }
   }
 }

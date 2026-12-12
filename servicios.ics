@@ -15,6 +15,22 @@ TZNAME:-04
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
+UID:servicio-2@lavidverdadera
+DTSTAMP:20261212T000000Z
+DTSTART;TZID=America/La_Paz:20261215T150000
+DTEND;TZID=America/La_Paz:20261215T163000
+RRULE:FREQ=WEEKLY;BYDAY=TU
+SUMMARY:Iglesia La Vid Verdadera · Servicio de oración · Ministerio de Oración
+LOCATION:B/ El Mague\, C/ San Silvestre #23\, diagonal a la cancha polifuncional
+DESCRIPTION:Los responsables de cada semana se publican en la página de la iglesia.
+SEQUENCE:3
+BEGIN:VALARM
+TRIGGER:-PT60M
+ACTION:DISPLAY
+DESCRIPTION:Servicio en 1 hora
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:servicio-3@lavidverdadera
 DTSTAMP:20261210T000000Z
 DTSTART;TZID=America/La_Paz:20261216T193000
@@ -23,7 +39,7 @@ RRULE:FREQ=WEEKLY;BYDAY=WE
 SUMMARY:Iglesia La Vid Verdadera · Reunión de miércoles
 LOCATION:B/ El Mague\, C/ San Silvestre #23\, diagonal a la cancha polifuncional
 DESCRIPTION:Los responsables de cada semana se publican en la página de la iglesia.
-SEQUENCE:2
+SEQUENCE:3
 BEGIN:VALARM
 TRIGGER:-PT60M
 ACTION:DISPLAY
@@ -39,7 +55,7 @@ RRULE:FREQ=WEEKLY;BYDAY=FR
 SUMMARY:Iglesia La Vid Verdadera · Reunión de viernes
 LOCATION:B/ El Mague\, C/ San Silvestre #23\, diagonal a la cancha polifuncional
 DESCRIPTION:Los responsables de cada semana se publican en la página de la iglesia.
-SEQUENCE:2
+SEQUENCE:3
 BEGIN:VALARM
 TRIGGER:-PT60M
 ACTION:DISPLAY
@@ -55,7 +71,7 @@ RRULE:FREQ=WEEKLY;BYDAY=SA
 SUMMARY:Iglesia La Vid Verdadera · Reunión de sábado
 LOCATION:B/ El Mague\, C/ San Silvestre #23\, diagonal a la cancha polifuncional
 DESCRIPTION:Los responsables de cada semana se publican en la página de la iglesia.
-SEQUENCE:2
+SEQUENCE:3
 BEGIN:VALARM
 TRIGGER:-PT60M
 ACTION:DISPLAY
@@ -71,7 +87,7 @@ RRULE:FREQ=WEEKLY;BYDAY=SU
 SUMMARY:Iglesia La Vid Verdadera · Escuelita Dominical (EBD)
 LOCATION:B/ El Mague\, C/ San Silvestre #23\, diagonal a la cancha polifuncional
 DESCRIPTION:Los responsables de cada semana se publican en la página de la iglesia.
-SEQUENCE:2
+SEQUENCE:3
 BEGIN:VALARM
 TRIGGER:-PT60M
 ACTION:DISPLAY
@@ -87,7 +103,7 @@ RRULE:FREQ=WEEKLY;BYDAY=SU
 SUMMARY:Iglesia La Vid Verdadera · Reunión de domingo
 LOCATION:B/ El Mague\, C/ San Silvestre #23\, diagonal a la cancha polifuncional
 DESCRIPTION:Los responsables de cada semana se publican en la página de la iglesia.
-SEQUENCE:2
+SEQUENCE:3
 BEGIN:VALARM
 TRIGGER:-PT60M
 ACTION:DISPLAY
