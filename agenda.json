@@ -1,6 +1,6 @@
 {
   "_ayuda": "1) En 'semana' pon la fecha de CUALQUIER día de la semana (lunes a domingo), formato AAAA-MM-DD. 2) Escribe los nombres. Mientras un campo diga 'Por confirmar' o la semana no coincida con la actual, la página solo muestra el día y la hora. Cada semana nueva actualiza 'semana' y los nombres. Claves: Ma=martes (oración 15:00), Mi=miércoles, Vi=viernes, Sa=sábado, EBD=domingo 9:00, Do=domingo 19:30.",
-  "semana": "2026-12-07",
+  "semana": "2026-12-12",
   "roles": {
     "Ma": {
       "time": "15:00",
@@ -31,12 +31,12 @@
     },
     "Sa": {
       "time": "19:30",
-      "coordinator": "Por confirmar",
-      "bible": "Por confirmar",
-      "prayerOffering": "Por confirmar",
-      "message": "Por confirmar",
-      "usher": "Por confirmar",
-      "cleaning": "Por confirmar"
+      "coordinator": "Hna. Mary Luz Taborga",
+      "bible": "Hna. Jael Pedraza",
+      "prayerOffering": "Hno. Roberto Torrico",
+      "message": "Pr. Jorge Nishihara",
+      "usher": "Hno. Matias G. y Hno. Nicolas F.",
+      "cleaning": "Hna. Jael Masabi y Hno. Richard Masabi"
     },
     "EBD": {
       "time": "09:00",
@@ -46,13 +46,13 @@
     },
     "Do": {
       "time": "19:30",
-      "coordinator": "Por confirmar",
-      "bible": "Por confirmar",
-      "prayerOffering": "Por confirmar",
+      "coordinator": "Hna. Sandra Echeverria",
+      "bible": "Hno. Luis Alberto Lavadenz",
+      "prayerOffering": "Hna. Ximena Pedraza",
       "message": "Por confirmar",
-      "usher": "Por confirmar",
-      "cleaning": "Por confirmar",
-      "children": "Por confirmar"
+      "usher": "Hno. Daniel y Hna. Veronica",
+      "cleaning": "Flia. Abanillo Rojas",
+      "children": "Hno. Abel Peña"
     }
   }
 }
