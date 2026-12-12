@@ -1,6 +1,3 @@
 # Iglesia La Vid Verdadera
 
-Web de la iglesia.
-
-## Cambiar coordinadores y responsables
-Edita `agenda.json` en GitHub (lápiz > Commit). Los visitantes verán los cambios y un aviso al entrar.
+Cada semana edita `agenda.json`: cambia `semana` (AAAA-MM-DD de cualquier día de esa semana) y los nombres. Sin datos de la semana, la página solo muestra día y hora.

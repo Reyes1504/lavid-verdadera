@@ -1,0 +1,97 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//La Vid Verdadera//ES
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Iglesia La Vid Verdadera
+X-PUBLISHED-TTL:PT6H
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+BEGIN:VTIMEZONE
+TZID:America/La_Paz
+BEGIN:STANDARD
+DTSTART:19700101T000000
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0400
+TZNAME:-04
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:servicio-3@lavidverdadera
+DTSTAMP:20261210T000000Z
+DTSTART;TZID=America/La_Paz:20261216T193000
+DTEND;TZID=America/La_Paz:20261216T210000
+RRULE:FREQ=WEEKLY;BYDAY=WE
+SUMMARY:Iglesia La Vid Verdadera · Reunión de miércoles
+LOCATION:B/ El Mague\, C/ San Silvestre #23\, diagonal a la cancha polifuncional
+DESCRIPTION:Los responsables de cada semana se publican en la página de la iglesia.
+SEQUENCE:2
+BEGIN:VALARM
+TRIGGER:-PT60M
+ACTION:DISPLAY
+DESCRIPTION:Servicio en 1 hora
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:servicio-5@lavidverdadera
+DTSTAMP:20261210T000000Z
+DTSTART;TZID=America/La_Paz:20261211T193000
+DTEND;TZID=America/La_Paz:20261211T210000
+RRULE:FREQ=WEEKLY;BYDAY=FR
+SUMMARY:Iglesia La Vid Verdadera · Reunión de viernes
+LOCATION:B/ El Mague\, C/ San Silvestre #23\, diagonal a la cancha polifuncional
+DESCRIPTION:Los responsables de cada semana se publican en la página de la iglesia.
+SEQUENCE:2
+BEGIN:VALARM
+TRIGGER:-PT60M
+ACTION:DISPLAY
+DESCRIPTION:Servicio en 1 hora
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:servicio-6@lavidverdadera
+DTSTAMP:20261210T000000Z
+DTSTART;TZID=America/La_Paz:20261212T193000
+DTEND;TZID=America/La_Paz:20261212T210000
+RRULE:FREQ=WEEKLY;BYDAY=SA
+SUMMARY:Iglesia La Vid Verdadera · Reunión de sábado
+LOCATION:B/ El Mague\, C/ San Silvestre #23\, diagonal a la cancha polifuncional
+DESCRIPTION:Los responsables de cada semana se publican en la página de la iglesia.
+SEQUENCE:2
+BEGIN:VALARM
+TRIGGER:-PT60M
+ACTION:DISPLAY
+DESCRIPTION:Servicio en 1 hora
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:servicio-7@lavidverdadera
+DTSTAMP:20261210T000000Z
+DTSTART;TZID=America/La_Paz:20261213T090000
+DTEND;TZID=America/La_Paz:20261213T103000
+RRULE:FREQ=WEEKLY;BYDAY=SU
+SUMMARY:Iglesia La Vid Verdadera · Escuelita Dominical (EBD)
+LOCATION:B/ El Mague\, C/ San Silvestre #23\, diagonal a la cancha polifuncional
+DESCRIPTION:Los responsables de cada semana se publican en la página de la iglesia.
+SEQUENCE:2
+BEGIN:VALARM
+TRIGGER:-PT60M
+ACTION:DISPLAY
+DESCRIPTION:Servicio en 1 hora
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:servicio-0@lavidverdadera
+DTSTAMP:20261210T000000Z
+DTSTART;TZID=America/La_Paz:20261213T193000
+DTEND;TZID=America/La_Paz:20261213T210000
+RRULE:FREQ=WEEKLY;BYDAY=SU
+SUMMARY:Iglesia La Vid Verdadera · Reunión de domingo
+LOCATION:B/ El Mague\, C/ San Silvestre #23\, diagonal a la cancha polifuncional
+DESCRIPTION:Los responsables de cada semana se publican en la página de la iglesia.
+SEQUENCE:2
+BEGIN:VALARM
+TRIGGER:-PT60M
+ACTION:DISPLAY
+DESCRIPTION:Servicio en 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR
