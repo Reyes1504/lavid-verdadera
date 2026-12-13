@@ -147,6 +147,7 @@ dialog input,dialog select{font-size:16px}
 .wb blockquote{margin:0;font:italic 600 21px Fraunces,serif}.wb small{color:#b9f0d3;font-weight:700}.wb p{margin:0;color:#e3d9f0;font-size:14px}
 .wc{width:100%;text-align:left;padding:12px 14px;border-radius:14px;background:#ffffff1a;border:1px solid #fff3;font-size:14px}.wc ul{margin:6px 0 0;padding-left:18px}
 .ck{display:flex;gap:8px;align-items:center;font-size:14px;color:#e3d9f0;cursor:pointer}.ck input{width:18px;height:18px;accent-color:#c9a227}
+.ck2{display:flex;gap:10px;align-items:center;font-weight:700;cursor:pointer;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}.ck2 input{width:20px!important;min-height:0!important;accent-color:var(--pu)}
 .wb .da{justify-content:center;width:100%}.wb .btn{flex:1 1 200px}
 @media(max-width:620px){.hl{width:96px;height:96px}}
 .top{background:linear-gradient(90deg,#2b1747,#1f4a39);color:#e9def5;font-size:13px;padding:7px 0}.top .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.top b{color:#f0d77a}
@@ -264,7 +265,6 @@ dialog input,dialog select{font-size:16px}
 <dialog id="wd" aria-label="Bienvenida y recordatorios"><div class="wb"><img class="wlg" id="wlg" alt="Logo Iglesia La Vid Verdadera" hidden><span class="k" id="wk" style="color:#b9f0d3">Dios te bendiga · Bienvenido a la iglesia</span><blockquote id="wv"></blockquote><small id="wr"></small>
 <div class="wc" id="wc" hidden><b>📢 Hubo cambios en la agenda</b><ul id="wl"></ul></div>
 <p>🔔 No te pierdas ningún servicio: añade los servicios del mes a tu calendario y recibe un aviso antes de cada uno.</p>
-<label class="ck"><input type="checkbox" id="wnm"> Incluir también el mes siguiente</label>
 <div class="da"><button class="btn b3" id="wall" type="button">📅 Añadir servicios del mes</button><button class="btn b2" id="wsub" type="button">🔄 Suscribirme (se actualiza solo)</button><a class="btn b2" href="https://whatsapp.com/channel/0029VbEWnpyDOQIWN2yDsK1f" target="_blank" rel="noopener noreferrer">💬 Canal de WhatsApp</a><button class="btn b2" id="wx" type="button">Entrar a la página</button></div></div></dialog>
 
 <dialog id="sb"><form id="sbf"><h2>Suscribirme a los servicios</h2><p style="margin:0;color:var(--mut);font-size:14px">Así te saludamos por tu nombre y te suscribes al calendario de servicios.</p>
@@ -272,6 +272,10 @@ dialog input,dialog select{font-size:16px}
 <label for="sbn">Tu nombre</label><input id="sbn" required autocomplete="name" placeholder="Ej. María Pérez">
 <label for="sbp">Tu número de teléfono (opcional)</label><input id="sbp" type="tel" autocomplete="tel" placeholder="Ej. +591 7xxxxxxx">
 <div class="da"><button class="btn b4" type="button" id="sbc">Cancelar</button><button class="btn b1" type="submit">📅 Suscribirme al calendario</button></div></form></dialog>
+
+<dialog id="mo"><form id="mf"><h2>Añadir servicios a mi calendario</h2><p id="mt0" style="margin:0;color:var(--mut);font-size:14px"></p>
+<label class="ck2"><input type="checkbox" id="wnm"><span id="mt1"></span></label>
+<div class="da"><button class="btn b4" type="button" id="mc">Cancelar</button><button class="btn b1" type="submit">📅 Descargar</button></div></form></dialog>
 
 <dialog id="rd"><form id="rf"><h2>Añadir a mi calendario</h2><p id="rdt" style="margin:0;color:var(--mut);text-transform:capitalize"></p>
 <label for="rt">Hora (hora BO)</label><input id="rt" type="time" value="19:30" required>
@@ -390,7 +394,9 @@ function changes(){if(!AGOK)return[];let o0=null;try{o0=JSON.parse(localStorage.
  try{localStorage.setItem("lavid_seen2",JSON.stringify(sn))}catch{}return out}
 function welcome(ch,force){let seen=null,nm="";try{seen=sessionStorage.getItem("lavid_w");nm=localStorage.getItem("lavid_name")?((localStorage.getItem("lavid_tit")||"")+" "+localStorage.getItem("lavid_name")).trim():""}catch{}if(seen&&!ch.length&&!force)return;try{sessionStorage.setItem("lavid_w","1")}catch{}
  const[v,rf]=VS[Math.floor(Math.random()*VS.length)];$("wk").textContent=nm?`Bendiciones, ${nm} · Bienvenido a la iglesia`:"Dios te bendiga · Bienvenido a la iglesia";$("wv").textContent=`“${v}”`;$("wr").textContent=rf;$("wc").hidden=!ch.length;$("wl").innerHTML=ch.map(x=>`<li>${esc(x)}</li>`).join("");if(!$("wd").open)$("wd").showModal()}
-$("wall").onclick=()=>{const nx=$("wnm").checked;dl(icsAll(nx),"servicios-la-vid-verdadera.ics");toast(`Descargado: servicios de ${fmt({month:"long"},new Date())}${nx?" y del mes siguiente":""}. Ábrelo para añadirlos a tu calendario.`)};
+$("wall").onclick=()=>{const n=new Date(),m=fmt({month:"long"},n),m2=fmt({month:"long"},new Date(n.getFullYear(),n.getMonth()+1,1));$("mt0").textContent=`Se añadirán los servicios que faltan de ${m}, con aviso 1 hora antes.`;$("mt1").textContent=`Incluir también ${m2} (opcional)`;$("wnm").checked=false;$("mo").showModal()};
+$("mc").onclick=()=>$("mo").close();
+$("mf").onsubmit=e=>{e.preventDefault();const nx=$("wnm").checked;$("mo").close();dl(icsAll(nx),"servicios-la-vid-verdadera.ics");toast(`Descargado: servicios de ${fmt({month:"long"},new Date())}${nx?" y del mes siguiente":""}. Ábrelo para añadirlos a tu calendario.`)};
 function subCal(){if(!/^https?:/.test(location.protocol)){toast("La suscripción funciona cuando la página está publicada en internet.");return}const u=(location.origin+location.pathname.replace(/[^/]*$/,"")+"servicios.ics").replace(/^https?/,"webcal");location.href=/android|windows|linux/i.test(navigator.userAgent)?"https://calendar.google.com/calendar/r?cid="+u:u}
 const sv2=()=>{try{localStorage.setItem("lavid_tit",$("sbt").value);localStorage.setItem("lavid_name",$("sbn").value.trim());localStorage.setItem("lavid_tel",$("sbp").value.trim())}catch{}};
 $("wsub").onclick=()=>{try{$("sbt").value=localStorage.getItem("lavid_tit")||"Hno.";$("sbn").value=localStorage.getItem("lavid_name")||"";$("sbp").value=localStorage.getItem("lavid_tel")||""}catch{}$("sb").showModal()};
