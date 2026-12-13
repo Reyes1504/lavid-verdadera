@@ -315,7 +315,7 @@ const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("show");clear
 let AGOK=false,remK=0;
 const weekMon=d=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-((x.getDay()+6)%7));return x};
 const sameWk=d=>weekMon(d).getTime()===weekMon(new Date()).getTime();
-const vis=(k,f,d)=>AGOK&&sameWk(d)&&S.weeklyRoles[k][f]&&S.weeklyRoles[k][f]!==PT;
+const vis=(k,f,d)=>AGOK&&sameWk(d)&&key(d)>=key(new Date())&&S.weeklyRoles[k][f]&&S.weeklyRoles[k][f]!==PT;
 let cur=new Date();cur.setDate(1);let sel=new Date(),remD=null;
 const digits=p=>String(p||"").replace(/\D/g,"");
 function at(d,t){const[h,m]=(t||"19:30").split(":").map(Number);return new Date(d.getFullYear(),d.getMonth(),d.getDate(),h||19,m||0)}
@@ -334,9 +334,9 @@ function tick(){const x=nextSvc(),now=new Date(),diff=x.t-now,live=diff<=0,nm=TT
  $("cdl").textContent=live?"¡Estamos reunidos ahora! Te esperamos.":`Próximo servicio: ${nm} · ${fmt({weekday:"long",day:"numeric",month:"long"},x.d)} a las ${S.weeklyRoles[x.k].time} (hora BO)`;
  const s=Math.max(0,Math.floor(diff/1e3)),v=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60];$("cd").querySelectorAll("b").forEach((b,i)=>b.textContent=String(v[i]).padStart(2,"0"))}
 function weekItems(){const m=weekMon(new Date()),o=[];for(let i=0;i<7;i++){const d=new Date(m.getFullYear(),m.getMonth(),m.getDate()+i),w=d.getDay();if(w===0)o.push({d,k:7});if(isM(d))o.push({d,k:w})}return o}
-function meetings(){const nw=new Date();$("ml").innerHTML=weekItems().map(({d,k})=>{const r=S.weeklyRoles[k],t=at(d,r.time),past=t.getTime()+90*6e4<nw.getTime(),ky=key(d),
+function meetings(){const nw=new Date();$("ml").innerHTML=weekItems().map(({d,k})=>{const r=S.weeklyRoles[k],t=at(d,r.time),past=key(d)<key(nw),ky=key(d),
  rows=RF(k).filter(([f])=>vis(k,f,d)).map(([f,l])=>`<div><dt>${l}</dt><dd>${esc(r[f])}</dd></div>`).join(""),wk=new Intl.DateTimeFormat("es-ES",{weekday:"short"}).format(d).replace(".","");
- return `<article class="card sv c${k} rv${past?" past":""}${ky===key(nw)?" td":""}" data-md="${ky}"><div class="mt"><div class="dt"><small>${esc(wk)}</small><b>${d.getDate()}</b></div><span class="tm">${esc(r.time)} BO</span></div><h3>${esc(TT(k))}</h3>${rows?`<dl class="rl">${rows}</dl>`:""}${past?'<span class="tag">✔ Ya se realizó</span>':`<button class="btn b4" type="button" data-rm="${ky}" data-rk="${k}">🔔 Añadir recordatorio</button>`}</article>`}).join("");reveal()}
+ return `<article class="card sv c${k} rv${past?" past":""}${ky===key(nw)?" td":""}" data-md="${ky}"><div class="mt"><div class="dt"><small>${esc(wk)}</small><b>${d.getDate()}</b></div><span class="tm">${esc(r.time)} BO</span></div><h3>${esc(TT(k))}</h3>${rows?`<dl class="rl">${rows}</dl>`:""}${past?'<span class="tag">✔ Servicio realizado</span>':`<button class="btn b4" type="button" data-rm="${ky}" data-rk="${k}">🔔 Añadir recordatorio</button>`}</article>`}).join("");reveal()}
 function cal(dir=0){$("cm").textContent=new Intl.DateTimeFormat("es-ES",{month:"long",year:"numeric"}).format(cur);
  const y=cur.getFullYear(),m=cur.getMonth(),off=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate(),tk=key(new Date()),sk=key(sel);let h="<span></span>".repeat(off);
  for(let i=1;i<=n;i++){const d=new Date(y,m,i),k=key(d);h+=`<button type="button" class="d${isM(d)?" m":""}${k===tk?" t":""}${k===sk?" s":""}" data-cd="${k}" aria-pressed="${k===sk}" aria-label="${fmt({weekday:"long",day:"numeric",month:"long"},d)}${isM(d)?", día de reunión":""}">${i}</button>`}
@@ -345,7 +345,7 @@ function selDay(){const p=$("sd"),t=fmt({weekday:"long",day:"numeric",month:"lon
  if(!isM(sel)){p.innerHTML=`<h4>${t}<span>Sin reunión</span></h4><p>Martes 15:00 (oración). Miércoles, viernes y sábado a las 19:30. Domingos: EBD a las 9:00 y reunión a las 19:30 (hora BO).</p>`;return}
  const ks=sel.getDay()===0?[7,0]:[sel.getDay()];
  p.innerHTML=`<h4>${t}<span>${ks.length>1?"2 servicios":esc(S.weeklyRoles[ks[0]].time)+" BO"}</span></h4>`+ks.map(k=>{const r=S.weeklyRoles[k],rows=RF(k).filter(([f])=>vis(k,f,sel)).map(([f,l])=>`<div><dt>${l}</dt><dd>${esc(r[f])}</dd></div>`).join("");
- return `<p style="margin:8px 0 4px;font-weight:700;color:var(--ink)">${esc(TT(k))} · ${esc(r.time)} BO</p>${rows?`<dl class="rl">${rows}</dl>`:""}<button class="btn ${k===ks[0]?"b1":"b4"}" type="button" data-rm="${key(sel)}" data-rk="${k}" style="margin-bottom:6px">🔔 Añadir recordatorio</button>`}).join("")}
+ return `<p style="margin:8px 0 4px;font-weight:700;color:var(--ink)">${esc(TT(k))} · ${esc(r.time)} BO</p>${rows?`<dl class="rl">${rows}</dl>`:""}${key(sel)<key(new Date())?'<span class="tag">✔ Servicio realizado</span>':`<button class="btn ${k===ks[0]?"b1":"b4"}" type="button" data-rm="${key(sel)}" data-rk="${k}" style="margin-bottom:6px">🔔 Añadir recordatorio</button>`}`}).join("")}
 function ministries(){$("mg").innerHTML=S.ministries.map(m=>{const g=digits(m.phoneE164),ok=g.length>=8,msg=encodeURIComponent(`Hola ${m.leader}, te saludo desde la página de la ${S.churchName}. Me gustaría comunicarme con el ministerio de ${m.name}.`);
  return `<article class="card rv"><div class="mi" aria-hidden="true">${esc(m.icon)}</div><h3>${esc(m.name)}</h3><p>${esc(m.description)}</p><div class="ld">Líder: <b>${esc(m.leader||"Por definir")}</b>${ok?`<br>${esc(m.phoneE164)}`:""}</div>${ok?`<a class="wa" href="https://wa.me/${g}?text=${msg}" target="_blank" rel="noopener noreferrer">Escribir por WhatsApp</a>`:`<span class="wa off">Contacto por definir</span>`}</article>`}).join("");reveal()}
 
